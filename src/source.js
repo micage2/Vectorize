@@ -328,7 +328,7 @@ const fixed_charges = [
     },
   ];
 
-const randomCharges = (N, W,H) => Array.from({ length: N }, v => createCharge(.5, 4, -.3*W, -.3*W, 1.3*W, 1.3*W));
+const randomCharges = (N, W, H) => Array.from({ length: N }, v => createCharge(.5, 400/N, -.5*W, -.5*H, 1.5*W, 1.5*H));
 
 // const charges = [
     // ...fixed_charges,
@@ -344,7 +344,7 @@ const REGISTRY = {
     cells: () => load(IMAGE_PATHS.cells),
     taxi: () => load(IMAGE_PATHS.taxi),
     radial: () => makeRadialField(),
-    pot1: () => potential(randomCharges(80, W, W), W, W),
+    pot1: () => potential(randomCharges(220, W, W), W, W),
 };
 
 async function load(path) {
