@@ -130,13 +130,21 @@ async function main() {
         (() => {
             const t0 = performance.now();
             const res = scanline(cases, cw, ch);
-            window.out = res;
+            window.out = res; // for debugging
+            
+            // measure time
             const t1 = performance.now();
-            const paths_4 = pathsToPoints(res, field, w, h, boundaries[selectedBoundary]);
+            const paths = pathsToPoints(res, field, w, h, boundaries[selectedBoundary]);
+            window.paths = res; // for debugging
             const t2 = performance.now();
+
             console.log("scanline:", (t1 - t0).toFixed(2), "ms");
             console.log("pathsToPoints:", (t2 - t1).toFixed(2), "ms");
-            renderPaths(dContent, paths_4, selectedBoundary, { stroke: '#0f0', strokeWidth: 0.5 });
+
+            const contour = dContent.querySelector('#level-' + selectedBoundary);
+            if (contour) return;
+
+            renderPaths(dContent, paths, selectedBoundary, { stroke: '#0f0', strokeWidth: 0.5 });
             const buttonBar = document.querySelector('.svg .button-bar');
             const btn = buttonBar.children[selectedBoundary];
             btn.disabled = false;
