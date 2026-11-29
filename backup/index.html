@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Contour Harness</title>
+<style>
+  body { font-family: monospace; background:#111; color:#ccc; padding:1rem; }
+  canvas { border:1px solid #444; image-rendering: pixelated; width:512px; height:512px; }
+  .row { display:flex; gap:1rem; align-items:center; margin:.5rem 0; }
+</style>
+</head>
+<body>
+<input type="file" id="file" accept="image/*">
+<div class="row">
+  <label>threshold <input type="range" id="thr" min="0" max="255" value="128"></label>
+  <span id="thrval">128</span>
+</div>
+<canvas id="glcanvas" width="512" height="512"></canvas>
+<pre id="log"></pre>
+
+<script>
+const canvas = document.getElementById('glcanvas');
+const gl = canvas.getContext('webgl2');
+if (!gl) throw new Error('WebGL2 not available');
+
+const log = s => document.getElementById('log').textContent = s;
+
+const VS = `#version 300 es
+out vec2 v_uv;
+void main() {
+  vec2 verts[3] = vec2[](vec2(-1.,-1.), vec2(3.,-1.), vec2(-1.,3.));
+  vec2 p = verts[gl_VertexID];
+//   v_uv = (p + 1.) * 0.5;
+  v_uv = vec2((p.x + 1.) * 0.5, (1. - p.y) * 0.5);
+  gl_Position = vec4(p, 0., 1.);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 v_uv;
+uniform sampler2D u_img;
+uniform float u_thr;
+out vec4 outColor;
+void main() {
+  vec4 c = texture(u_img, v_uv);
+  float g = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+  outColor = mix(vec4(g), vec4(1., 0., 0., 1.), step(u_thr/255., g));
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+    throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+  throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+
+const tex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+const thrLoc = gl.getUniformLocation(prog, 'u_thr');
+const vao = gl.createVertexArray();
+gl.bindVertexArray(vao);
+
+let hasImage = false;
+
+function draw(thr) {
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clearColor(0, 0, 0, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  if (!hasImage) return;
+  gl.uniform1f(thrLoc, thr);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+document.getElementById('file').addEventListener('change', e => {
+  const img = new Image();
+  img.onload = () => {
+    const off = document.createElement('canvas');
+    off.width = off.height = 512;
+    off.getContext('2d').drawImage(img, 0, 0, 512, 512);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off);
+    hasImage = true;
+    log(`loaded ${img.width}x${img.height} -> 512x512`);
+    draw(+document.getElementById('thr').value);
+  };
+  img.src = URL.createObjectURL(e.target.files[0]);
+});
+
+document.getElementById('thr').addEventListener('input', e => {
+  document.getElementById('thrval').textContent = e.target.value;
+  draw(+e.target.value);
+});
+
+draw(128);
+</script>
+</body>
+</html>

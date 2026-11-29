@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Marching Squares</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2px;
+            font-family: sans-serif;
+            background: #222;
+            color: #ddd;
+        }
+
+        #app {
+            width: 968px;
+            overflow: hidden;
+        }
+
+        #grid {
+            display: grid;
+            grid-template-columns: 480px 480px;
+            grid-template-rows: 480px 480px;
+            gap: 2px;
+        }
+
+        .panel {
+            position: relative;
+            width: 480px;
+            height: 480px;
+            background: #111;
+        }
+
+        .panel canvas,
+        .panel svg {
+            width: 480px;
+            height: 480px;
+            display: block;
+        }
+
+        .panel .overlay {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            user-select: none;
+        }
+
+        .panel .overlay button {
+            background: #333;
+            color: #ddd;
+            border: 1px solid #555;
+            padding: 2px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .panel .overlay button:hover {
+            background: #444;
+        }
+
+        canvas,
+        svg {
+            cursor: grab;
+        }
+
+        canvas:active,
+        svg:active {
+            cursor: grabbing;
+        }
+
+        canvas {
+            image-rendering: pixelated;
+        }
+
+        .svg {
+            position: relative;
+        }
+
+        .svg .button-bar {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+        }
+        .button-bar .level.active {
+            color: black;
+            font-weight: bold;
+        }
+        .button-bar .level {
+            color: grey;
+            font-weight: normal;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <div id="grid">
+            <div class="panel">
+                <canvas id="canvas-src" width="480" height="480"></canvas>
+                <div class="overlay"><button id="a-toggle">rgb</button></div>
+            </div>
+            <div class="panel">
+                <canvas id="canvas-poster" width="480" height="480"></canvas>
+            </div>
+            <div class="panel">
+                <canvas id="canvas-case" width="480" height="480"></canvas>
+                <div class="overlay">
+                    <button id="c-minus">−</button>
+                    <span id="c-level">0</span>
+                    <button id="c-plus">+</button>
+                </div>
+            </div>
+            <div class="panel svg">
+                <svg id="svg-panel" width="480" height="480" viewBox="0 0 480 480">
+                    <g class="content"></g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>

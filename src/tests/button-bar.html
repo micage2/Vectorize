@@ -1,0 +1,149 @@
+console.log("Generating index.html");
+
+const html = `
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contour Level Buttons</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 512px;
+            height: 512px;
+        }
+
+        svg {
+            display: block;
+            background: #0f0f23;
+            border: 1px solid #333;
+        }
+
+        .button-bar {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .level-btn {
+            width: 48px;
+            height: 28px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: #2a2a3e;
+            color: #888;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: default;
+            opacity: 0.4;
+            transition: opacity 0.3s, background 0.2s, color 0.2s, border-color 0.2s;
+            user-select: none;
+        }
+
+        .level-btn.enabled {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .level-btn.enabled:hover {
+            background: #3a3a5e;
+            border-color: #777;
+        }
+
+        .level-btn.active {
+            background: #00b4d8;
+            color: #fff;
+            border-color: #00b4d8;
+            box-shadow: 0 0 6px rgba(0, 180, 216, 0.5);
+        }
+
+        .level-btn.active:hover {
+            background: #0096b7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="button-bar" id="buttonBar"></div>
+        <svg id="contourSvg" width="512" height="512" viewBox="0 0 512 512"></svg>
+    </div>
+
+    <script>
+        const LEVEL_COUNT = 7;
+        const svg = document.getElementById('contourSvg');
+        const buttonBar = document.getElementById('buttonBar');
+        const buttons = [];
+        const circles = [];
+        const cx = 256, cy = 256;
+
+        // Create buttons
+        for (let i = 1; i <= LEVEL_COUNT; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'level-btn';
+            btn.textContent = i;
+            btn.dataset.level = i;
+            btn.disabled = true;
+            buttons.push(btn);
+            buttonBar.appendChild(btn);
+
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+                circles[i - 1].style.display = btn.classList.contains('active') ? '' : 'none';
+            });
+        }
+
+        // Simulate contour calculation with staggered circles
+        const radii = [40, 80, 120, 160, 200, 240, 275];
+
+        radii.forEach((r, idx) => {
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', cx);
+            circle.setAttribute('cy', cy);
+            circle.setAttribute('r', r);
+            circle.setAttribute('fill', 'none');
+            circle.setAttribute('stroke', '#00b4d8');
+            circle.setAttribute('stroke-width', '1.5');
+            circle.setAttribute('stroke-dasharray', '6 3');
+            circle.style.display = 'none';
+            svg.appendChild(circle);
+            circles.push(circle);
+        });
+
+        // Simulate "calculation done" — enable buttons
+        // In reality this fires when your contour algorithm finishes
+        setTimeout(() => {
+            buttons.forEach((btn, i) => {
+                btn.disabled = false;
+                btn.classList.add('enabled');
+            });
+        }, 800);
+    </script>
+
+</body>
+
+</html>`;
+
+console.log(html);
