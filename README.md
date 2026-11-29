@@ -2,6 +2,7 @@
 
 A real-time Marching Squares implementation rendering isosurface contours as SVG paths.
 ![All 16 combinations of corner bits](assets/marching-square-tiles.svg)
+## Two example paths (red line)
 ![Example path](assets/marching-square-tiles-example.svg)
 
 ## Overview
