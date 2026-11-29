@@ -1,7 +1,11 @@
 # Marching Squares — SVG Contour Extraction
 A real-time Marching Squares implementation rendering isosurface contours as SVG paths.
 
-![All 16 combinations of corner bits](assets/marching-square-tiles.svg)
+<div style="text-align: center;">
+  <img src="assets/marching-square-tiles.svg" alt="All 16 combinations of corner bits">
+  <p style="margin-top: 0.5em; font-style: italic; color: #666;">All 16 combinations of corner bits</p>
+</div>
+
 All 16 combinations of corner bits. The green dots indicate pixels above threshold.
 
 ![Example path](assets/marching-square-tiles-example.svg)
