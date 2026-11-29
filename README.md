@@ -35,6 +35,6 @@ SVG point lists.
 - WebGPU/Shader implementation
 
 ## Demo
-Watch the [Live Demo](https://micage2.github.io/Vectorize)!
+[Live Demo](https://micage2.github.io/Vectorize)!
 
 ![Contour rendering in the Vectorize app](assets/screenshot1.png)
