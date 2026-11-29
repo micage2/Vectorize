@@ -1,0 +1,36 @@
+# Marching Squares — SVG Contour Extraction
+
+A real-time Marching Squares implementation rendering isosurface contours as SVG paths.
+![All 16 combinations of corner bits](assets/marching-square-tiles.svg)
+![Example path](assets/marching-square-tiles-example.svg)
+
+## Overview
+1. **Grid sampling** — the scalar field is discretized into a grid of cells
+2. **Cell classification** — each cell's four corners are compared against the threshold, yielding 16 cases
+3. **Edge intersection** — linear interpolation finds where the contour crosses cell edges
+4. **Path assembly** — segments are connected into continuous polylines
+5. **SVG export** — paths are rendered with `<path d="...">` elements
+
+Marching squares is not new. The classic but naive approach is using coordinate-based stitching of
+segements that are associated with the edge intersection pattern of the 16 tiles. This is O(n²), no problem
+if the image is small not not changing frequently. For real-time application this has limitations.
+
+This repo is my research playground to test various algorithms. The goal is to have an algorithm 
+that is correct, can work with certain image/buffer formats ans is scalable when it comes to
+parallel execution on CPU's and GPU's.
+
+For now it's a correct but unoptimized algorithm that uses a scanline approach to stitch
+various tiles together collects them as edge intersection lists and converts these into
+SVG point lists.
+
+## Future Work
+- Point list optimization
+- Spline generation
+- Multi-level in one go
+- Web Worker
+- WebGPU/Shader implementation
+
+## Demo
+Watch the [Live Demo](https://micage2.github.io/Vectorize)!
+
+![Contour rendering in the Vectorize app](assets/screenshot1.png)
