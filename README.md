@@ -6,11 +6,10 @@ A real-time Marching Squares implementation rendering isosurface contours as SVG
   <p style="margin-top: 0.5em; font-style: italic; color: #666;">All 16 combinations of corner bits</p>
 </div>
 
-All 16 combinations of corner bits. The green dots indicate pixels above threshold.
-
-![Example path](assets/marching-square-tiles-example.svg)
-Two example paths (red line)
-
+<div style="text-align: center;">
+  <img src="assets/marching-square-tiles-example.svg" alt="Two example paths (red lines)">
+  <p style="margin-top: 0.5em; font-style: italic; color: #666;">Two example paths (red lines)</p>
+</div>
 
 ## Overview
 1. **Grid sampling** — the scalar field is discretized into a grid of cells
