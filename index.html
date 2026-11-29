@@ -59,7 +59,7 @@
             border: 1px solid #555;
             padding: 2px 8px;
             border-radius: 3px;
-            cursor: pointer;
+            cursor: default;
         }
 
         .panel .overlay button:hover {
@@ -68,12 +68,12 @@
 
         canvas,
         svg {
-            cursor: grab;
+            cursor: default;
         }
 
         canvas:active,
         svg:active {
-            cursor: grabbing;
+            cursor: default;
         }
 
         canvas {
@@ -86,15 +86,19 @@
 
         .svg .button-bar {
             position: absolute;
-            top: 2px;
+            top: 8px;
             right: 4px;
         }
         .button-bar .level.active {
-            color: black;
-            font-weight: bold;
+            color: #fff;
+            background-color: #222;
+            opacity: .7;
+            font-weight: normal;
         }
         .button-bar .level {
             color: grey;
+            background-color: #222;
+            opacity: .5;
             font-weight: normal;
         }
     </style>
