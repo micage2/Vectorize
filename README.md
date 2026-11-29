@@ -36,10 +36,10 @@ SVG point lists.
 
 ## Demo
 [Live Demo](https://micage2.github.io/Vectorize). You can Zoom and Pan in each of the 4 views.
-Top Left: Original image, switch between RGB and Grey
-Top Right: Posterized image (8 levels)
-Bottom left: 16 case tiles as colored pixels
-Bottom Left: SVG output of generated paths
+- Top Left: Original image, switch between RGB and Grey
+- Top Right: Posterized image (8 levels)
+- Bottom left: 16 case tiles as colored pixels
+- Bottom Left: SVG output of generated paths
 
 
 ![Contour rendering in the Vectorize app](assets/screenshot1.png)
