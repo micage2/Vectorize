@@ -18,17 +18,9 @@ A real-time Marching Squares implementation rendering isosurface contours as SVG
 4. **Path assembly** — segments are connected into continuous polylines
 5. **SVG export** — paths are rendered with `<path d="...">` elements
 
-Marching squares is not new. The classic but naive approach is using coordinate-based stitching of
-segements that are associated with the edge intersection pattern of the 16 tiles. This is O(n²), no problem
-if the image is small not not changing frequently. For real-time application this has limitations.
+Marching squares is not new. The classic but naive approach is using coordinate-based stitching of segements that are associated with the edge intersection pattern of the 16 tiles. This is O(n²). No problem if the image is small and not changing frequently. For real-time application this has limitations.
 
-This repo is my research playground to test various algorithms. The goal is to have an algorithm 
-that is correct, can work with certain image/buffer formats ans is scalable when it comes to
-parallel execution on CPU's and GPU's.
-
-For now it's a correct but unoptimized algorithm that uses a scanline approach to stitch
-various tiles together collects them as edge intersection lists and converts these into
-SVG point lists.
+This repo is my research playground to test various algorithms. The goal is to have an algorithm that is correct, can work with certain image/buffer formats ans is scalable when it comes to parallel execution on CPU's and GPU's. For now it's a correct but unoptimized algorithm that uses a scanline approach to stitch various tiles together collects them as edge intersection lists and converts these into SVG point lists.
 
 ## Future Work
 - Point list optimization
