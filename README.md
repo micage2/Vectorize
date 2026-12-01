@@ -37,5 +37,5 @@ This repo is my research playground to test various algorithms. The goal is to h
 - Bottom Left: SVG output of generated paths
 
 ## Screenshots of the app
-![Contour rendering in the Vectorize app](assets/screenshot2.png)
+![Contour rendering in the Vectorize app](assets/screenshot3.png)
 ![Contour rendering in the Vectorize app](assets/screenshot2.png)
