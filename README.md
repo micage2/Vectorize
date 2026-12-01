@@ -21,7 +21,7 @@ This repo is my research playground to test various related algorithms.
 
 Marching squares is not new. The classic but naive approach is using coordinate-based stitching of segements that are associated with the edge intersection pattern of the 16 tiles. This is O(n²). No problem if the image is small and not changing frequently. For real-time application this has limitations.
 
-The goal is to have an algorithm that is correct, can work with certain image/buffer formats and is also scalable when it comes to parallel execution on CPU's and GPU's. For now the current implementation is correct but still unoptimized. The algorithm uses a scanline approach to stitch various tiles together, collects them as edge intersection lists and converts these into SVG point lists.
+For now the current implementation is correct but still not optimized for parallelism. The algorithm uses a scanline approach to stitch various tiles together based on their shared edge bits match, collects them as edge intersection lists and converts these into SVG point lists. This is O(n) and easily parallelizable since we can divide the domain into blocks of scanlines. A subsequent merge of open paths at block edges is needed then.
 
 ## Future Work
 - Edge intersection point list (in short: path) optimization
