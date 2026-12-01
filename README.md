@@ -36,5 +36,6 @@ This repo is my research playground to test various algorithms. The goal is to h
 - Bottom left: 16 case tiles as colored pixels
 - Bottom Left: SVG output of generated paths
 
-
-![Contour rendering in the Vectorize app](assets/screenshot1.png)
+## Screenshots of the app
+![Contour rendering in the Vectorize app](assets/screenshot2.png)
+![Contour rendering in the Vectorize app](assets/screenshot2.png)
