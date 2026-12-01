@@ -1,5 +1,6 @@
 # Marching Squares — SVG Contour Extraction
-A real-time Marching Squares implementation rendering isosurface contours as SVG paths.
+A Marching Squares implementation rendering isoline contours as SVG paths.
+This repo is my research playground to test various related algorithms.
 
 <div style="text-align: center;">
   <img src="assets/marching-square-tiles.svg" alt="All 16 combinations of corner bits">
@@ -20,17 +21,19 @@ A real-time Marching Squares implementation rendering isosurface contours as SVG
 
 Marching squares is not new. The classic but naive approach is using coordinate-based stitching of segements that are associated with the edge intersection pattern of the 16 tiles. This is O(n²). No problem if the image is small and not changing frequently. For real-time application this has limitations.
 
-This repo is my research playground to test various algorithms. The goal is to have an algorithm that is correct, can work with certain image/buffer formats ans is scalable when it comes to parallel execution on CPU's and GPU's. For now it's a correct but unoptimized algorithm that uses a scanline approach to stitch various tiles together collects them as edge intersection lists and converts these into SVG point lists.
+The goal is to have an algorithm that is correct, can work with certain image/buffer formats and is also scalable when it comes to parallel execution on CPU's and GPU's. For now the current implementation is correct but still unoptimized. The algorithm uses a scanline approach to stitch various tiles together, collects them as edge intersection lists and converts these into SVG point lists.
 
 ## Future Work
-- Point list optimization
-- Spline generation
-- Multi-level in one go
+- Edge intersection point list (in short: path) optimization
+- Spline generation from generated point lists (not a priority because the paths already look quite decent)
+- Multi-level in one go. Currently a case is a 4-bit value. Extending it to 8 * 4 to handle 8 case maps simultaniously seems reosonable.
 - Web Worker
 - WebGPU/Shader implementation
 
 ## Demo
-[Live Demo](https://micage2.github.io/Vectorize). You can Zoom and Pan in each of the 4 views.
+[Live Demo](https://micage2.github.io/Vectorize)
+You can Zoom and Pan in each of the 4 views. Try the buttons! They are self-explanatory.
+
 - Top Left: Original image, switch between RGB and Grey
 - Top Right: Posterized image (8 levels)
 - Bottom left: 16 case tiles as colored pixels
