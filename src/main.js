@@ -7,7 +7,7 @@ import { ViewState } from './viewState.js';
 import { CanvasView } from './canvasView.js';
 import { SvgView } from './svgView.js';
 import { PANEL } from './config.js';
-import { getSource } from './source.js';
+import { getSource, SOURCE_NAMES } from './source.js';
 import { marchingSquares } from './algorithm/marchingSquares.js';
 import { chainSegments } from './algorithm/chainSegments.js';
 import { renderPaths } from './algorithm/svgExport.js';
@@ -18,6 +18,7 @@ import { tileContours } from './algorithm/tileContours.js';
 // import { scanline } from './algorithm/scanline-5.js';
 import { scanline } from './algorithm/scanline-leo-3.js';
 import { pathsToPoints } from './algorithm/pathsToPoints.js';
+import { SourceSelector } from './SourceSelector.js';
 
 function logRegion(cases, cw, ch, x0, y0, x1, y1) {
     x0 = Math.max(0, x0); y0 = Math.max(0, y0);
@@ -46,11 +47,16 @@ function logSubArray(cases, W, H) {
 
 const resX = 480, resY = 480;
 
-async function main() {
-    // const { field, w, h, img } = await getSource('circular');
-    // const { field, w, h, img } = await getSource('taxi');
-    // const { field, w, h, img } = await getSource('cells');
-    const { field, w, h, img } = await getSource('pot1');
+const selector = new SourceSelector({
+    parent: document.body,
+    sources: SOURCE_NAMES,
+    onSelect: async (src) => {
+        const source = await getSource(src);
+        main(source);
+    }
+});
+
+function main({field, w, h, img}) {
     const { boundaries } = computeLevels(field);
     const levelIdx = posterize(field, boundaries);
 
@@ -90,21 +96,56 @@ async function main() {
     cView.reset();
     let selectedBoundary = 0;
     let cases = null;
-    // const cDraw = v => { if (cases) drawCaseBuffer(cCtx, cases, cw, ch, v); };
+    const cLevelLabel = document.getElementById('c-level');
 
     const cDraw = v => {
         if (!cases) return;
         drawCaseBuffer(cCtx, cases, cw, ch, v);
         const segs = marchingSquares(field, cases, w, h, boundaries[selectedBoundary], 'interpolated');
-        drawSegments(cCtx, segs, v);
         console.log('segments:', segs.length, "level:", selectedBoundary);
     };
 
     new CanvasView(cCanvas, cView, cDraw);
-    const dEl = document.getElementById(PANEL.D.id);
-    const dContent = dEl.querySelector('g.content');
 
-    const cLevelLabel = document.getElementById('c-level');
+    document.getElementById('c-minus').onclick = () => {
+        selectedBoundary = Math.max(0, selectedBoundary - 1);
+        rebuildCases();
+    };
+    document.getElementById('c-plus').onclick = () => {
+        selectedBoundary = Math.min(boundaries.length - 1, selectedBoundary + 1);
+        rebuildCases();
+    };
+
+    // --- D: SVG (empty) ---
+    const dPanel = document.querySelector(".panel.svg");
+    const svgDoc = document.getElementById(PANEL.D.id);
+    const dContent = svgDoc.querySelector('g.content');
+    dContent.innerHTML = '';
+    const dView = new ViewState(resX, resY, w, h);
+    dView.reset();
+    const svgView = new SvgView(svgDoc, dView, dContent);
+
+    const oldButtonbar = dPanel.querySelector(".button-bar");
+    if (oldButtonbar) oldButtonbar.remove();
+
+    const buttonbar = document.createElement("div");
+    buttonbar.className = "button-bar";
+    dPanel.appendChild(buttonbar);
+    for (let i = 0; i < 7; i++) {
+        const button = document.createElement('button');
+        button.className = "level";
+        button.textContent = `${i}`;
+        button.disabled = true;
+        button.onclick = (ev) => {
+            const level = parseInt(ev.target.textContent);
+            console.log("contour selected:", level);
+            const contour = dContent.querySelector('#level-' + i);
+            if (contour)
+                contour.style.display = contour.style.display === 'none' ? '' : 'none';
+            button.classList.toggle('active');
+        };
+        buttonbar.appendChild(button);
+    }
 
     let segs = [], paths = [];
     const rebuildCases = () => {
@@ -131,7 +172,7 @@ async function main() {
             const t0 = performance.now();
             const res = scanline(cases, cw, ch);
             window.out = res; // for debugging
-            
+
             // measure time
             const t1 = performance.now();
             const paths = pathsToPoints(res, field, w, h, boundaries[selectedBoundary]);
@@ -144,7 +185,13 @@ async function main() {
             const contour = dContent.querySelector('#level-' + selectedBoundary);
             if (contour) return;
 
-            renderPaths(dContent, paths, selectedBoundary, { stroke: '#0f0', strokeWidth: 0.5 });
+            const s = svgView.scale;
+            console.log("scale:", s);
+
+            renderPaths(dContent, paths, selectedBoundary, {
+                stroke: '#0f0',
+                strokeWidth: 0.5 / s
+            });
             const buttonBar = document.querySelector('.svg .button-bar');
             const btn = buttonBar.children[selectedBoundary];
             btn.disabled = false;
@@ -155,41 +202,6 @@ async function main() {
         cDraw(cView);
     };
 
-    const svgPanel = document.querySelector(".panel.svg");
-    const buttonbar = document.createElement("div");
-    buttonbar.className = "button-bar";
-    svgPanel.appendChild(buttonbar);
-    for (let i = 0; i < 7; i++) {
-        const button = document.createElement('button');
-        button.className = "level";
-        button.textContent = `${i}`;
-        button.disabled = true;
-        button.onclick = (ev) => {
-            const level = parseInt(ev.target.textContent);
-            console.log("contour selected:", level);
-            const contour = dContent.querySelector('#level-' + i);
-            if(contour) contour.style.display = contour.style.display === 'none' ? '' : 'none';
-            button.classList.toggle('active');
-        };
-        buttonbar.appendChild(button);
-    }
-
-
-
-    document.getElementById('c-minus').onclick = () => {
-        selectedBoundary = Math.max(0, selectedBoundary - 1);
-        rebuildCases();
-    };
-    document.getElementById('c-plus').onclick = () => {
-        selectedBoundary = Math.min(boundaries.length - 1, selectedBoundary + 1);
-        rebuildCases();
-    };
     rebuildCases();
-
-    // --- D: SVG (empty) ---
-    const dView = new ViewState(resX, resY, w, h);
-    dView.reset();
-    new SvgView(dEl, dView, dContent);
 }
 
-main().catch(err => console.error(err));

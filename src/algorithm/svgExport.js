@@ -20,7 +20,7 @@ export function renderPaths(parentG, paths, levelIndex, opts = {}) {
     g.setAttribute('fill', 'none');
     g.setAttribute('stroke', opts.stroke ?? '#0f0');
     g.setAttribute('stroke-width', opts.strokeWidth ?? '0.5');
-    g.setAttribute('vector-effect', 'non-scaling-stroke');
+    // g.setAttribute('vector-effect', 'non-scaling-stroke');
 
     for (const pts of paths) {
         if (pts.length < 2) continue;
@@ -33,15 +33,8 @@ export function renderPaths(parentG, paths, levelIndex, opts = {}) {
 
         const p = doc.createElementNS(ns, 'path');
         p.setAttribute('d', d);
-        p.setAttribute('vector-effect', 'non-scaling-stroke');
-
-        // const circle = doc.createElementNS(ns, 'circle');
-        // circle.setAttribute('cx', 16);
-        // circle.setAttribute('cy', 16);
-        // circle.setAttribute('r', 12.5);
-        // circle.setAttribute('stroke', '#fff');
-        // circle.setAttribute('vector-effect', 'non-scaling-stroke');
-        // g.appendChild(circle);
+        // p.setAttribute('vector-effect', 'non-scaling-stroke');
+        p.setAttribute('stroke-width', .5);
 
         g.appendChild(p);
     }

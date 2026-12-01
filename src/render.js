@@ -47,7 +47,7 @@ export function drawCaseBuffer(ctx, cases, cw, ch, view) {
     const img = ctx.createImageData(cw, ch);
     for (let i = 0; i < cw * ch; i++) {
         const c = cases[i];
-        img.data[i * 4] = CASE_COLORS[c * 3];
+        img.data[i * 4    ] = CASE_COLORS[c * 3    ];
         img.data[i * 4 + 1] = CASE_COLORS[c * 3 + 1];
         img.data[i * 4 + 2] = CASE_COLORS[c * 3 + 2];
         img.data[i * 4 + 3] = 255;

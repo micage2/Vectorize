@@ -1,6 +1,8 @@
 // svgView.js — wheel-zoom + drag-pan for an SVG element via a transform group.
 
 export class SvgView {
+    #scale = 1;
+
     // Attaches to svg; content must live inside <g class="content">.
     constructor(svg, viewState, contentG) {
         this.svg = svg;
@@ -16,13 +18,10 @@ export class SvgView {
         window.addEventListener('mousemove', e => this._onMove(e));
         window.addEventListener('mouseup', () => this._onUp());
 
-        // this.g.innerHTML = this.cax("c0_0", 10, 1, 4);
-        // this.g.innerHTML += this.cax("c1_0", 1, 2, 4);
-        // this.g.innerHTML += this.cax("c1_0", 4, 1, 5);
-        // this.g.innerHTML += this.cax("c1_0", 0, 2, 5);
-
         this._apply();
     }
+
+    get scale() { return this.#scale;}
 
     cax(name, bit, u, v) {
         const fill = "#2d2", empty="none";
@@ -46,8 +45,8 @@ export class SvgView {
         const r = this.svg.getBoundingClientRect();
         const px = (e.clientX - r.left) * (this.view.vw / r.width);
         const py = (e.clientY - r.top) * (this.view.vh / r.height);
-        const factor = Math.exp(-e.deltaY * 0.0015);
-        this.view.zoomAt(px, py, factor);
+        this.#scale = Math.exp(-e.deltaY * 0.0015);
+        this.view.zoomAt(px, py, this.#scale);
     }
 
     // Mouse-down → start drag.

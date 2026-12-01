@@ -20,11 +20,12 @@ function createCharge(c0, c1, x0, y0, w, h) {
     return {
         x: random(x0, w),
         y: random(y0, h),
-        z: random(.2, 25)/c1,
+        z: random(1.5, 25)/c1,
         c: random(c0, c1)
     }
 }
 
+// 100 fixed charges
 const fixed_charges = [
     {
       x: 290.1605105333962,
@@ -340,11 +341,10 @@ const randomCharges = (N, W, H) => Array.from({ length: N }, v => createCharge(.
 
 const W = 512;
 const REGISTRY = {
-    circular: async () => makeRadialField(32, 32, 16, 16, 14),
+    circular: () => makeRadialField(32, 32, 16, 16, 14),
     cells: () => load(IMAGE_PATHS.cells),
     taxi: () => load(IMAGE_PATHS.taxi),
-    radial: () => makeRadialField(),
-    pot1: () => potential(randomCharges(220, W, W), W, W),
+    pot1: () => potential(randomCharges(200, W, W), W, W),
 };
 
 async function load(path) {
@@ -359,5 +359,7 @@ export async function getSource(name) {
     if (!fn) throw new Error('unknown source: ' + name);
     return fn();
 }
+
+export function getSources() { return REGISTRY.keys(); }
 
 export const SOURCE_NAMES = Object.keys(REGISTRY);

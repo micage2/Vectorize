@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Canvas Image Source Selector</title>
+
+    <style>
+        #sourceMenuBtn {
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 999;
+            width: 32px;
+            height: 32px;
+            padding: 6px;
+            background: rgba(30, 30, 30, 0.85);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            align-items: center;
+            transition: background 0.15s;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        #sourceMenuBtn:hover {
+            background: rgba(50, 50, 50, 0.95);
+        }
+
+        #sourceMenuBtn span {
+            display: block;
+            width: 16px;
+            height: 2px;
+            background: #ccc;
+            border-radius: 1px;
+            pointer-events: none;
+            /* <-- key fix: prevents span from swallowing events */
+        }
+
+        #sourceMenuOverlay {
+            display: none;
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 1000;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        #sourceMenuOverlay.open {
+            display: block;
+        }
+
+        #sourceMenuPanel {
+            user-select: none;
+            background: rgba(36, 36, 36, 0.97);
+            border-radius: 6px;
+            padding: 4px 0;
+            min-width: 140px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .src-opt {
+            padding: 8px 14px;
+            color: #ddd;
+            font-size: 12px;
+            font-weight: normal;
+            transition: background 0.1s;
+        }
+
+        .src-opt:hover {
+            background: #0078d4;
+            color: #ddd;
+        }
+        .src-opt.active {
+            background: #0078d4;
+            color: #fff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Add this once per page -->
+    <div id="sourceMenuBtn" title="Image Source">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div id="sourceMenuOverlay">
+        <div id="sourceMenuPanel">
+            <div class="src-opt" data-src="photo1">🖼 Nature</div>
+            <div class="src-opt" data-src="photo2">🖼 City</div>
+            <div class="src-opt" data-src="gradient">🎨 Gradient</div>
+            <div class="src-opt" data-src="noise">📺 Noise</div>
+        </div>
+    </div>
+
+
+    <canvas id="canvas" width="800" height="600"></canvas>
+    <script>
+        (function () {
+            const btn = document.getElementById('sourceMenuBtn');
+            const panel = document.getElementById('sourceMenuOverlay');
+            let open = false;
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                open = !open;
+                panel.classList.toggle('open', open);
+            });
+
+            panel.addEventListener('mouseleave', () => {
+                if (open) { open = false; panel.classList.remove('open'); }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (open && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+                    // open = false;
+                    // panel.classList.remove('open');
+                }
+            });
+
+            document.querySelectorAll('.src-opt').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('.src-opt').forEach(o => o.classList.remove('active'));
+                    opt.classList.add('active');
+                    const src = opt.dataset.src;
+                    
+                    console.log('Source selected:', src);
+                    // drawImage(src);
+
+                    // open = false;
+                    // panel.classList.remove('open');
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -89,6 +89,7 @@
             top: 8px;
             right: 4px;
         }
+
         .button-bar .level.active {
             color: #fff;
             background-color: #222;
@@ -96,6 +97,7 @@
             border: 1px solid #ccc;
             border-radius: 3px;
         }
+
         .button-bar .level:disabled {
             color: grey;
             background-color: #222;
@@ -103,6 +105,7 @@
             border: 1px solid grey;
             border-radius: 3px;
         }
+
         .button-bar .level {
             color: #ccc;
             background-color: #222;
@@ -110,6 +113,72 @@
             border: 1px solid #ccc;
             border-radius: 3px;
             padding: 2px 8px;
+        }
+    </style>
+    <style>
+        .iss-root {
+            position: fixed;
+            display: inline-block;
+            top: 8px;
+            left: 8px;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .iss-btn {
+            width: 28px;
+            height: 28px;
+            padding: 5px;
+            background: rgba(30, 30, 30, 0.85);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            align-items: center;
+            transition: background 0.15s;
+        }
+
+        .iss-btn:hover {
+            background: rgba(50, 50, 50, 0.95);
+        }
+
+        .iss-btn span {
+            display: block;
+            width: 14px;
+            height: 2px;
+            background: #ccc;
+            border-radius: 1px;
+            pointer-events: none;
+        }
+
+        .iss-overlay {
+            position: absolute;
+            top: 34px;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .iss-panel {
+            background: rgba(36, 36, 36, 0.97);
+            border-radius: 6px;
+            padding: 4px 0;
+            min-width: 120px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .iss-item {
+            padding: 7px 12px;
+            color: #ddd;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.1s;
+        }
+
+        .iss-item:hover,
+        .iss-item.active {
+            background: #0078d4;
+            color: #fff;
         }
     </style>
 </head>
