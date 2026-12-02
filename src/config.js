@@ -3,9 +3,12 @@ export const NUM_LEVELS = 8;
 export const IMAGE_PATHS = {
     circ: './assets/circle1.png',
     cells: './assets/cells.png',
-    taxi: './assets/taxi.jpeg',
+    taxi: './assets/taxi.jpg',
     park: './assets/park.jpg',
     noise: './assets/noise.png',
+    // city: './assets/granada.png',
+    city: './assets/granada-half.png',
+    turtle: './assets/turtle-mini.png',
 };
 export const PANEL = {
     A: { id: 'canvas-src' },

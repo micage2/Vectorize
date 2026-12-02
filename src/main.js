@@ -92,20 +92,20 @@ function main({field, w, h, img}) {
     const cw = w - 1, ch = h - 1;
     const cCanvas = document.getElementById(PANEL.C.id);
     const cCtx = cCanvas.getContext('2d');
-    const cView = new ViewState(resX, resY, cw, ch);
-    cView.reset();
+    const cViewState = new ViewState(resX, resY, cw, ch);
+    cViewState.reset();
     let selectedBoundary = 0;
     let cases = null;
     const cLevelLabel = document.getElementById('c-level');
 
-    const cDraw = v => {
+    const cDraw = viewState => {
         if (!cases) return;
-        drawCaseBuffer(cCtx, cases, cw, ch, v);
+        drawCaseBuffer(cCtx, cases, cw, ch, viewState);
         const segs = marchingSquares(field, cases, w, h, boundaries[selectedBoundary], 'interpolated');
         console.log('segments:', segs.length, "level:", selectedBoundary);
     };
 
-    new CanvasView(cCanvas, cView, cDraw);
+    new CanvasView(cCanvas, cViewState, cDraw);
 
     document.getElementById('c-minus').onclick = () => {
         selectedBoundary = Math.max(0, selectedBoundary - 1);
@@ -199,7 +199,7 @@ function main({field, w, h, img}) {
         })();
 
         cLevelLabel.textContent = selectedBoundary;
-        cDraw(cView);
+        cDraw(cViewState);
     };
 
     rebuildCases();
