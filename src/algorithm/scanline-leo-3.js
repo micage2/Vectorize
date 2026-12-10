@@ -68,14 +68,14 @@ export function scanline(cases, cw, ch) {
                 case 2:
                 case 13: {
                     const path = new DoubleArrayDeque();
-                    if (x === cw - 1) {
-                        path.pushBack({ x, y, c, ei: 0 });
+                    // if (x === cw - 1) {
+                        // path.pushBack({ x, y, c, ei: 0 });
+                        // path.pushBack({ x, y, c, ei: 1 });
+                    // }
+                    // else {
                         path.pushBack({ x, y, c, ei: 1 });
-                    }
-                    else {
-                        path.pushBack({ x, y, c, ei: 1 });
                         path.pushBack({ x, y, c, ei: 0 });
-                    }
+                    // }
                     out.push(path);
                     prev.left = path;
                     prev.top[x] = path;
@@ -236,8 +236,9 @@ function isAdjacent(top, left) {
     // return c2 && (c3 || c4);
     // return c1 && (c3 || c4);
     // return c1 && c2 && (c3 || c4);
-    return c1 && c2 && (c3a || c4a);
     // return c1 && c2;
+    // return c1 && c2 && (c3a || c4a);
+    return c1 && c2 && c3a && c4a;
 }
 
 

@@ -9,3 +9,9 @@ const maps = [
 const map2args = (map) => [map.cases, map.W, map.H];
 const res = scanline(...map2args(maps[0]));
 console.log(res);
+
+
+// [2, 7, 11, 3,
+// 6, 15, 15, 15,
+// 4, 14, 13, 12,
+// 0, 4, 8, 0]

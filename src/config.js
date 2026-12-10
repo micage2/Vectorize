@@ -7,7 +7,7 @@ export const IMAGE_PATHS = {
     park: './assets/park.jpg',
     noise: './assets/noise.png',
     // city: './assets/granada.png',
-    city: './assets/granada-half.png',
+    church: './assets/granada-half.png',
     turtle: './assets/turtle-mini.png',
 };
 export const PANEL = {

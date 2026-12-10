@@ -46,8 +46,7 @@ export function stitchTiles(tileGrid) {
     for (const rec of endRecords) {
         if (!partner.has(rec.pathId + ':' + rec.which)) unmatched++;
     }
-    console.log('stitch unmatched:', unmatched, 'of', endRecords.length,
-        '| open paths:', paths.length);
+    // console.log('stitch unmatched:', unmatched, 'of', endRecords.length, '| open paths:', paths.length);
 
     // Walk chains of matched paths.
     const visitedPaths = new Set();

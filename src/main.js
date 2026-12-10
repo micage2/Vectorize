@@ -13,10 +13,7 @@ import { chainSegments } from './algorithm/chainSegments.js';
 import { renderPaths } from './algorithm/svgExport.js';
 import { traceContours } from './algorithm/traceContours1.js';
 import { tileContours } from './algorithm/tileContours.js';
-// import { scanline } from './algorithm/scanline-2.js';
-// import { scanline } from './algorithm/scanline-4.js';
-// import { scanline } from './algorithm/scanline-5.js';
-import { scanline } from './algorithm/scanline-leo-3.js';
+import { scanline } from './algorithm/scanline-mmm-1.js';
 import { pathsToPoints } from './algorithm/pathsToPoints.js';
 import { SourceSelector } from './SourceSelector.js';
 
@@ -173,7 +170,6 @@ function main({field, w, h, img}) {
             const res = scanline(cases, cw, ch);
             window.out = res; // for debugging
 
-            // measure time
             const t1 = performance.now();
             const paths = pathsToPoints(res, field, w, h, boundaries[selectedBoundary]);
             window.paths = res; // for debugging
@@ -190,8 +186,10 @@ function main({field, w, h, img}) {
 
             renderPaths(dContent, paths, selectedBoundary, {
                 stroke: '#0f0',
-                strokeWidth: 0.5 / s
+                strokeWidth: 0.2 / s,
+                rdp: { epsilon: .25 },
             });
+
             const buttonBar = document.querySelector('.svg .button-bar');
             const btn = buttonBar.children[selectedBoundary];
             btn.disabled = false;

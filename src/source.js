@@ -341,10 +341,10 @@ const randomCharges = (N, W, H) => Array.from({ length: N }, v => createCharge(.
 
 const W = 512;
 const REGISTRY = {
-    circular: () => makeRadialField(32, 32, 16, 16, 14),
-    potential: () => potential(randomCharges(200, W, W), W, W),
+    circular: () => makeRadialField(32, 32, 16, 16, 15),
+    charges: () => potential(randomCharges(200, W, W), W, W),
     taxi: () => load(IMAGE_PATHS.taxi),
-    city: () => load(IMAGE_PATHS.city),
+    church: () => load(IMAGE_PATHS.church),
     cells: () => load(IMAGE_PATHS.cells),
     turtle: () => load(IMAGE_PATHS.turtle),
 };
