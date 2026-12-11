@@ -37,7 +37,7 @@ export class SvgView {
     _apply() {
         const { scale, tx, ty } = this.view;
         this.g.setAttribute('transform', `translate(${tx},${ty}) scale(${scale})`);
-        this.g.setAttribute('stroke-width', .5/scale);
+        this.g.setAttribute('stroke-width', .3/scale);
 
     }
 

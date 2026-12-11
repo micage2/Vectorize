@@ -1,5 +1,6 @@
 // svgExport.js — polylines → SVG <path> elements inside a group.
 import {RDP} from "./rdp.js";
+import Visva from "./visvalingam.js";
 
 // Renders paths (each: [{x,y},...]) into a <g id="level-N"> under parentG.
 // Replaces any existing group with that id.
@@ -9,22 +10,20 @@ export function renderPaths(parentG, paths, levelIndex, opts = {}) {
     const doc = parentG.ownerDocument;
     const id = 'level-' + levelIndex;
 
-    paths = paths.filter(p => p.length > 3);
+    // in filter
+    paths = paths.filter(p => p.length > 6);
 
-    const pathsInfo = new Array(paths.length);
+    // Ramer–Douglas–Peucker line simplification
     if (opts.rdp) {
         for (let i = 0; i < paths.length; i++) {
             const path = paths[i];
-            pathsInfo[i] = { L0: path.length, L1: 0 };
-            paths[i] = RDP(path, opts.rdp.epsilon);
-            pathsInfo[i].L1 = paths[i].length;
+            // paths[i] = RDP(path, opts.rdp.epsilon);
+            paths[i] = Visva(path, Math.floor(path.length/3 + 4));
         }
     }
 
-    paths = paths.filter(p => p.length > 3);
-
-    // point reduction info
-    console.log("Paths lengths before (L0) and after (L1) RDP:", pathsInfo);
+    // out filter
+    paths = paths.filter((p, i) => p.length > 3);
 
     const old = parentG.querySelector('#' + id);
     if (old) old.remove();

@@ -172,7 +172,6 @@ function main({field, w, h, img}) {
 
             const t1 = performance.now();
             const paths = pathsToPoints(res, field, w, h, boundaries[selectedBoundary]);
-            window.paths = res; // for debugging
             const t2 = performance.now();
 
             console.log("scanline:", (t1 - t0).toFixed(2), "ms");
@@ -187,8 +186,11 @@ function main({field, w, h, img}) {
             renderPaths(dContent, paths, selectedBoundary, {
                 stroke: '#0f0',
                 strokeWidth: 0.2 / s,
-                rdp: { epsilon: .25 },
+                rdp: { epsilon: .5 },
             });
+
+            window.paths = paths; // for debugging
+
 
             const buttonBar = document.querySelector('.svg .button-bar');
             const btn = buttonBar.children[selectedBoundary];
